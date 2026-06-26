@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Models;
+
+use Laravel\Sanctum\HasApiTokens; // <--- 1. TAMBAHKAN INI
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+
+class User extends Authenticatable
+{
+    // 2. TAMBAHKAN HasApiTokens DI SINI
+    use HasApiTokens, HasFactory, Notifiable;
+
+    protected $fillable = [
+        'name',
+        'email',
+        'no_hp',
+        'alamat',
+        'password',
+        'role',
+    ];
+
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
+        ];
+    }
+
+    // RELASI: Satu user bisa punya banyak produk (sebagai penitip)
+    public function produks()
+    {
+        return $this->hasMany(Produk::class, 'penitip_id');
+    }
+}

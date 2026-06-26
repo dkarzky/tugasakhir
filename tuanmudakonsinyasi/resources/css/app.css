@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root {
+		--coffee-50: #f8f3ee;
+		--coffee-100: #efe4d7;
+		--coffee-200: #e2cfba;
+		--coffee-300: #d2b69a;
+		--coffee-500: #a7774f;
+		--coffee-700: #6b4b34;
+		--coffee-900: #3a291d;
+	}
+
+	body {
+		background: radial-gradient(circle at top right, rgba(210, 182, 154, 0.28), transparent 40%), var(--coffee-50);
+		color: var(--coffee-900);
+		line-height: 1.5;
+	}
+}
+
+@layer components {
+	.coffee-shell {
+		border: 1px solid rgba(210, 182, 154, 0.45);
+		border-radius: 1.35rem;
+		background-color: #fffdfa;
+		box-shadow: 0 10px 28px rgba(58, 41, 29, 0.06);
+	}
+
+	.coffee-card {
+		border: 1px solid rgba(210, 182, 154, 0.45);
+		border-radius: 1.1rem;
+		background-color: #fffdf9;
+		box-shadow: 0 6px 18px rgba(58, 41, 29, 0.05);
+	}
+
+	.coffee-soft-card {
+		border: 1px solid rgba(210, 182, 154, 0.5);
+		border-radius: 1rem;
+		background-color: var(--coffee-100);
+	}
+
+	.coffee-input {
+		width: 100%;
+		border: 1px solid rgba(167, 119, 79, 0.35);
+		border-radius: 0.75rem;
+		padding: 0.7rem 0.85rem;
+		font-size: 0.875rem;
+		color: var(--coffee-900);
+		background-color: #fffdfa;
+		outline: none;
+		transition: border-color 0.2s, box-shadow 0.2s;
+	}
+
+	.coffee-input:focus {
+		border-color: var(--coffee-500);
+		box-shadow: 0 0 0 3px rgba(167, 119, 79, 0.16);
+	}
+
+	.coffee-btn {
+		border-radius: 0.75rem;
+		background-color: var(--coffee-900);
+		color: #ffffff;
+		font-weight: 600;
+		transition: background-color 0.2s ease;
+	}
+
+	.coffee-btn:hover {
+		background-color: var(--coffee-700);
+	}
+
+	.section-stack > * + * {
+		margin-top: 1.25rem;
+	}
+
+	@screen md {
+		.section-stack > * + * {
+			margin-top: 1.5rem;
+		}
+	}
+}
